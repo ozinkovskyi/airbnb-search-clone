@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Listing {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  pricePerNightCents Int
+  guestCapacity Int
+  bedrooms    Int
+  bathrooms   Int
+
+  // Location
+  addressLine String
+  city        String
+  country     String
+  latitude    Float
+  longitude   Float
+
+  // Amenities (denormalized for simple filter UX)
+  amenities   String[]   // ["wifi", "kitchen", "pool"]
+
+  // Host
+  hostId      String
+  host        Host     @relation(fields: [hostId], references: [id])
+
+  // Images (URL list)
+  images      String[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  @@index([latitude, longitude])
+  @@index([city])
+  @@index([pricePerNightCents])
+}
+
+model Host {
+  id            String   @id @default(cuid())
+  displayName   String
+  email         String   @unique
+  joinedAt      DateTime @default(now())
+  languages     String[] // ["en", "es"]
+  isSuperhost   Boolean  @default(false)
+
+  listings      Listing[]
+}
+
+// Search-only auxiliary data — booked dates per listing.
+// We never expose this directly, only "available?" answer.
+model BookedRange {
+  id         String   @id @default(cuid())
+  listingId  String
+  fromDate   DateTime
+  toDate     DateTime
+
+  @@index([listingId])
+  @@index([listingId, fromDate, toDate])
+}

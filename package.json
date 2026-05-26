@@ -1,0 +1,30 @@
+{
+  "name": "airbnb-search-clone",
+  "version": "0.7.3",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@prisma/client": "^5.22.0",
+    "mapbox-gl": "^3.7.0",
+    "react-map-gl": "^7.1.0",
+    "date-fns": "^4.1.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "prisma": "^5.22.0",
+    "typescript": "^5.6.0",
+    "tailwindcss": "^3.4.0",
+    "tsx": "^4.21.0"
+  }
+}
